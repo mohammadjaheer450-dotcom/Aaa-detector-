@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>888 Techno | AI Object Detection</title>
+    <!-- Gradio की मुख्य स्क्रिप्ट जो लोडिंग में मदद करेगी -->
+    <script type="module" src="https://gradio.s3-us-west-2.amazonaws.com/5.25.2/gradio.js"></script>
+    
     <style>
-        /* बैकग्राउंड और स्टाइल */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0d0d0d; /* गहरा ब्लैक बैकग्राउंड */
+            background-color: #0d0d0d;
             color: #ffffff;
             margin: 0;
             padding: 0;
@@ -20,7 +22,7 @@
         header {
             width: 100%;
             padding: 20px 0;
-            background: linear-gradient(90deg, #008080, #004d4d); /* पेट्रोल/टी रंग का शेड */
+            background: linear-gradient(90deg, #008080, #004d4d);
             text-align: center;
             box-shadow: 0 4px 15px rgba(0, 128, 128, 0.5);
             margin-bottom: 30px;
@@ -31,25 +33,20 @@
         .container {
             width: 90%;
             max-width: 900px;
-            background: #1a1a1a; /* हल्का ब्लैक कंटेनर */
+            background: #1a1a1a;
             padding: 20px;
             border-radius: 15px;
-            border: 2px solid #008080; /* पेट्रोल रंग की बॉर्डर */
+            border: 2px solid #008080;
             box-shadow: 0 0 20px rgba(0, 128, 128, 0.3);
             text-align: center;
-        }
-
-        iframe {
-            width: 100%;
-            height: 500px;
-            border-radius: 10px;
-            border: none;
+            min-height: 500px;
         }
 
         footer {
             margin-top: 30px;
             color: #008080;
             font-weight: bold;
+            padding-bottom: 20px;
         }
     </style>
 </head>
@@ -62,11 +59,8 @@
 
 <div class="container">
     <h3>लाइव ऑब्जेक्ट डिटेक्शन टूल</h3>
-    <iframe
-        src="https://fcakyon-yolov8-segmentation.hf.space"
-        frameborder="0"
-        allow="camera; microphone; fullscreen"
-    ></iframe>
+    <!-- यहाँ Gradio का नया tag इस्तेमाल किया गया है -->
+    <gradio-app src="https://fcakyon-yolov8-segmentation.hf.space"></gradio-app>
 </div>
 
 <footer>
@@ -75,4 +69,3 @@
 
 </body>
 </html>
-
